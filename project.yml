@@ -43,8 +43,7 @@ targets:
       CFBundleURLTypes:
         - CFBundleURLSchemes:
             - islandanswer
-    entitlements:
-      path: App/IslandAnswer.entitlements
+    entitlements: App/IslandAnswer.entitlements
 
   IslandAnswerBroadcast:
     type: app-extension
@@ -60,8 +59,7 @@ targets:
       NSExtension:
         NSExtensionPointIdentifier: com.apple.replaykit.upload-extension
         NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
-    entitlements:
-      path: BroadcastExtension/Broadcast.entitlements
+    entitlements: BroadcastExtension/Broadcast.entitlements
 
   IslandAnswerWidget:
     type: app-extension
@@ -75,5 +73,4 @@ targets:
       CFBundleDisplayName: 灵动岛
       NSExtension:
         NSExtensionPointIdentifier: com.apple.widgetkit-extension
-    entitlements:
-      path: WidgetExtension/Widget.entitlements
+    entitlements: WidgetExtension/Widget.entitlements
