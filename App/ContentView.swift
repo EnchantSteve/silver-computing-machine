@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject var model: AppViewModel
+    @State private var showingBroadcast = false
 
     var body: some View {
         NavigationStack {
@@ -42,17 +43,18 @@ struct ContentView: View {
                 }
 
                 Section("取帧") {
-                    if let broadcastID = BroadcastExtensionLocator.bundleIdentifier {
-                        BroadcastPickerView(preferredExtension: broadcastID)
-                            .frame(height: 44)
-                        Text("点上面的“开始广播”即可取帧。扩展会自动 OCR，优先用内置 300 题题库匹配答案；本 App 在前台时会实时刷新灵动岛。")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    } else {
+                    Button("启动取帧广播") {
+                        showingBroadcast = true
+                    }
+                    .buttonStyle(.borderedProminent)
+                    if BroadcastExtensionLocator.bundleIdentifier == nil {
                         Text("未找到取帧扩展，请重新安装 App")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.red)
                     }
+                    Text("点上面的按钮，在系统面板里选择“灵动答题”即可取帧。扩展会自动 OCR，优先用内置 300 题题库匹配答案；本 App 在前台时会实时刷新灵动岛。")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 NavigationLink("灵动岛显示设置") {
@@ -64,6 +66,9 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("灵动答题")
+            .sheet(isPresented: $showingBroadcast) {
+                BroadcastLauncherView(isPresented: $showingBroadcast)
+            }
         }
     }
 }
