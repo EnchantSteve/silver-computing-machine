@@ -43,15 +43,7 @@ jobs:
             PROVISIONING_PROFILE_SPECIFIER="" \
             build
 
-      - name: Embed entitlements with ad-hoc signing
-        working-directory: ${{ steps.locate.outputs.dir }}
-        run: |
-          APP="build/Build/Products/Release-iphoneos/IslandAnswer.app"
-          codesign --force --sign - --entitlements BroadcastExtension/Broadcast.entitlements "$APP/PlugIns/IslandAnswerBroadcast.appex"
-          codesign --force --sign - --entitlements WidgetExtension/Widget.entitlements "$APP/PlugIns/IslandAnswerWidget.appex"
-          codesign --force --sign - --entitlements App/IslandAnswer.entitlements "$APP"
-
-      - name: Pack IPA
+      - name: Pack unsigned IPA
         working-directory: ${{ steps.locate.outputs.dir }}
         run: |
           mkdir -p Payload
