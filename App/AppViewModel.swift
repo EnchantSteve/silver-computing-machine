@@ -24,6 +24,12 @@ final class AppViewModel: ObservableObject {
                 await self?.refreshFromStore()
             }
         }
+
+        DarwinNotifier.shared.observe(SharedStore.displaySettingsChanged) { [weak self] in
+            Task { @MainActor in
+                await self?.refreshFromStore()
+            }
+        }
     }
 
     func refreshFromStore() async {
