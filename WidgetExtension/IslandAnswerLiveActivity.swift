@@ -6,35 +6,52 @@ import ActivityKit
 struct IslandAnswerLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: IslandAnswerAttributes.self) { context in
-            VStack(alignment: .leading, spacing: 6) {
-                Label("答案", systemImage: "sparkles")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+            let settings = SharedStore.shared.displaySettings
+            return VStack(alignment: .leading, spacing: 6) {
+                if settings.showLabel {
+                    Label("答案", systemImage: settings.showIcon ? "sparkles" : "text.bubble")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
                 Text(context.state.answer)
-                    .font(.body)
-                    .lineLimit(4)
-                Text(context.state.updatedAt, style: .time)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: settings.fontSize))
+                    .lineLimit(settings.lineLimit)
+                if settings.showTimestamp {
+                    Text(context.state.updatedAt, style: .time)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
             }
             .padding(12)
             .activityBackgroundTint(Color.black.opacity(0.82))
             .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
-            DynamicIsland {
+            let settings = SharedStore.shared.displaySettings
+            return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Image(systemName: "sparkles")
-                        .foregroundStyle(.yellow)
+                    if settings.showIcon {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(.yellow)
+                    }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text(context.state.updatedAt, style: .time)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
+                    if settings.showTimestamp {
+                        Text(context.state.updatedAt, style: .time)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 DynamicIslandExpandedRegion(.center) {
-                    Text(context.state.answer)
-                        .font(.headline)
-                        .lineLimit(4)
+                    VStack(alignment: .leading, spacing: 2) {
+                        if settings.showLabel {
+                            Text("答案")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                        Text(context.state.answer)
+                            .font(.system(size: max(11, settings.fontSize - 2)))
+                            .lineLimit(settings.lineLimit)
+                    }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     Text("点击打开应用")
@@ -42,14 +59,25 @@ struct IslandAnswerLiveActivity: Widget {
                         .foregroundStyle(.secondary)
                 }
             } compactLeading: {
-                Image(systemName: "sparkles")
-                    .foregroundStyle(.yellow)
+                if settings.showIcon {
+                    Image(systemName: "sparkles")
+                        .foregroundStyle(.yellow)
+                } else {
+                    Text(settings.compactText.isEmpty ? "答" : settings.compactText)
+                        .font(.caption2)
+                }
             } compactTrailing: {
-                Text("答案")
+                Text(settings.compactText.isEmpty ? "答案" : settings.compactText)
                     .font(.caption2)
+                    .lineLimit(1)
             } minimal: {
-                Image(systemName: "sparkles")
-                    .foregroundStyle(.yellow)
+                if settings.showIcon {
+                    Image(systemName: "sparkles")
+                        .foregroundStyle(.yellow)
+                } else {
+                    Text("·")
+                        .font(.caption2)
+                }
             }
             .widgetURL(URL(string: "islandanswer://open"))
             .keylineTint(.yellow)
