@@ -29,48 +29,66 @@ targets:
     type: application
     platform: iOS
     sources:
-      - path: App
-      - path: Shared
-      - path: Resources
+      - App
+      - Shared
+      - Resources
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.islandanswer.261206a1
     info:
-      CFBundleDisplayName: 灵动答题
-      UILaunchScreen: {}
-      NSSupportsLiveActivities: true
-      NSAppTransportSecurity:
-        NSAllowsArbitraryLoads: true
-      CFBundleURLTypes:
-        - CFBundleURLSchemes:
-            - islandanswer
-    entitlements: App/IslandAnswer.entitlements
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 灵动答题
+        UILaunchScreen: {}
+        NSSupportsLiveActivities: true
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        CFBundleURLTypes:
+          - CFBundleURLSchemes:
+              - islandanswer
+    entitlements:
+      path: App/IslandAnswer.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.islandanswer.261206a1
 
   IslandAnswerBroadcast:
     type: app-extension
     platform: iOS
     sources:
-      - path: BroadcastExtension
-      - path: Shared
-      - path: Resources
+      - BroadcastExtension
+      - Shared
+      - Resources
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.islandanswer.261206a1.broadcast
     info:
-      CFBundleDisplayName: 取帧
-      NSExtension:
-        NSExtensionPointIdentifier: com.apple.replaykit.upload-extension
-        NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
-    entitlements: BroadcastExtension/Broadcast.entitlements
+      path: BroadcastExtension/Info.plist
+      properties:
+        CFBundleDisplayName: 取帧
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.replaykit.upload-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+    entitlements:
+      path: BroadcastExtension/Broadcast.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.islandanswer.261206a1
 
   IslandAnswerWidget:
     type: app-extension
     platform: iOS
     sources:
-      - path: WidgetExtension
-      - path: Shared
+      - WidgetExtension
+      - Shared
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.islandanswer.261206a1.widget
     info:
-      CFBundleDisplayName: 灵动岛
-      NSExtension:
-        NSExtensionPointIdentifier: com.apple.widgetkit-extension
-    entitlements: WidgetExtension/Widget.entitlements
+      path: WidgetExtension/Info.plist
+      properties:
+        CFBundleDisplayName: 灵动岛
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: WidgetExtension/Widget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.islandanswer.261206a1
