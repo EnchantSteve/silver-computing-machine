@@ -41,10 +41,18 @@ struct ContentView: View {
                     }
                 }
 
-                Section("如何取帧") {
-                    Text("控制中心长按录屏 → 选择「广播」→ 选中「灵动答题」开始系统级取帧。扩展会自动 OCR，优先用内置 300 题题库匹配答案；本 App 在前台时会实时刷新灵动岛。")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                Section("取帧") {
+                    if let broadcastID = BroadcastExtensionLocator.bundleIdentifier {
+                        BroadcastPickerView(preferredExtension: broadcastID)
+                            .frame(height: 44)
+                        Text("点上面的“开始广播”即可取帧。扩展会自动 OCR，优先用内置 300 题题库匹配答案；本 App 在前台时会实时刷新灵动岛。")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("未找到取帧扩展，请重新安装 App")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 NavigationLink("灵动岛显示设置") {
