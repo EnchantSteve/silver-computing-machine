@@ -10,7 +10,7 @@ final class DarwinNotifier {
 
     private let callback: CFNotificationCallback = { _, _, name, _, _ in
         guard let cfName = name else { return }
-        let key = cfName as String
+        let key = cfName.rawValue as String
         DispatchQueue.main.async {
             DarwinNotifier.shared.fire(key)
         }
