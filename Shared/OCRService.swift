@@ -16,7 +16,7 @@ final class OCRService {
         let handler = VNImageRequestHandler(ciImage: image, options: [:])
         try handler.perform([request])
         return (request.results ?? [])
-            .compactMap { $0.topCandidate(1)?.string }
+            .compactMap { $0.topCandidates(1).first?.string }
             .joined(separator: "\n")
     }
 }
