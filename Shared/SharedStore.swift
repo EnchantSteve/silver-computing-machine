@@ -5,9 +5,11 @@ final class SharedStore {
 
     static let ocrTextUpdated = "com.islandanswer.261206a1.ocrUpdated"
     static let answerReady = "com.islandanswer.261206a1.answerReady"
+    static let displaySettingsChanged = "com.islandanswer.261206a1.displayChanged"
 
     private enum Key {
         static let settings = "settings"
+        static let displaySettings = "displaySettings"
         static let recognizedText = "recognizedText"
         static let answer = "answer"
         static let updatedAt = "updatedAt"
@@ -29,6 +31,20 @@ final class SharedStore {
         set {
             guard let data = try? JSONEncoder().encode(newValue) else { return }
             defaults.set(data, forKey: Key.settings)
+        }
+    }
+
+    var displaySettings: IslandDisplaySettings {
+        get {
+            guard let data = defaults.data(forKey: Key.displaySettings),
+                  let value = try? JSONDecoder().decode(IslandDisplaySettings.self, from: data)
+            else { return .default }
+            return value
+        }
+        set {
+            guard let data = try? JSONEncoder().encode(newValue) else { return }
+            defaults.set(data, forKey: Key.displaySettings)
+            DarwinNotifier.shared.post(Self.displaySettingsChanged)
         }
     }
 
