@@ -37,7 +37,7 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: com.islandanswer.261206a1
     info:
       CFBundleDisplayName: 灵动答题
-      UILaunchScreen: [:]
+      UILaunchScreen: {}
       NSSupportsLiveActivities: true
       NSAppTransportSecurity:
         NSAllowsArbitraryLoads: true
