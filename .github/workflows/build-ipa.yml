@@ -1,0 +1,58 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Locate project
+        id: locate
+        run: |
+          if [ -f project.yml ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=IslandAnswer" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: xcodegen generate
+
+      - name: Build without signing
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: |
+          xcodebuild \
+            -project IslandAnswer.xcodeproj \
+            -scheme IslandAnswer \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            build
+
+      - name: Pack unsigned IPA
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/IslandAnswer.app Payload/
+          zip -qry IslandAnswer.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: IslandAnswer-unsigned
+          path: ${{ steps.locate.outputs.dir }}/IslandAnswer.ipa
+          if-no-files-found: error
