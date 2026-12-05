@@ -32,6 +32,9 @@ targets:
       - App
       - Shared
       - Resources
+    dependencies:
+      - target: IslandAnswerBroadcast
+      - target: IslandAnswerWidget
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.islandanswer.261206a1
     info:
