@@ -11,6 +11,17 @@ struct CaptureSettings: Codable, Hashable {
     static let `default` = CaptureSettings()
 }
 
+struct IslandDisplaySettings: Codable, Hashable {
+    var fontSize: Double = 16
+    var lineLimit: Int = 4
+    var showLabel: Bool = true
+    var showTimestamp: Bool = true
+    var showIcon: Bool = true
+    var compactText: String = "答案"
+
+    static let `default` = IslandDisplaySettings()
+}
+
 struct IslandAnswerAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         var answer: String
