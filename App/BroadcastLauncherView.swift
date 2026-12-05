@@ -39,7 +39,11 @@ struct BroadcastLauncherView: UIViewControllerRepresentable {
             self.isPresented = isPresented
         }
 
-        func broadcastActivityViewControllerDidFinish(_ broadcastActivityViewController: RPBroadcastActivityViewController) {
+        func broadcastActivityViewController(
+            _ broadcastActivityViewController: RPBroadcastActivityViewController,
+            didFinishWith broadcastController: RPBroadcastController?,
+            error: Error?
+        ) {
             broadcastActivityViewController.dismiss(animated: true) { [weak self] in
                 self?.dismiss()
             }
